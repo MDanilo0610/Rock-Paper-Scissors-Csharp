@@ -1,0 +1,14 @@
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/bin/Debug/net8.0/RockPaperScissors
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/bin/Debug/net8.0/RockPaperScissors.deps.json
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/bin/Debug/net8.0/RockPaperScissors.runtimeconfig.json
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/bin/Debug/net8.0/RockPaperScissors.dll
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/bin/Debug/net8.0/RockPaperScissors.pdb
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/RockPaperScissors.GeneratedMSBuildEditorConfig.editorconfig
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/RockPaperScissors.AssemblyInfoInputs.cache
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/RockPaperScissors.AssemblyInfo.cs
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/RockPaperScissors.csproj.CoreCompileInputs.cache
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/RockPaperScissors.dll
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/refint/RockPaperScissors.dll
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/RockPaperScissors.pdb
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/RockPaperScissors.genruntimeconfig.cache
+/home/mdanilo/Área de trabalho/CsPlayersGuide/RockPaperScissors/obj/Debug/net8.0/ref/RockPaperScissors.dll
