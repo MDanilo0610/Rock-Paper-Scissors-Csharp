@@ -14,35 +14,24 @@ string message = "";
 while (true)
 {
     Console.Clear();
-    if (message != "") Console.WriteLine(message);
-    ShowMatchStatus(match);
+    ShowMatchStatus(match, message);
 
     MakePlayerChoose(player1);
 
     Console.Clear();
-    if (message != "") Console.WriteLine(message);
-    ShowMatchStatus(match);
+    ShowMatchStatus(match, message);
 
     MakePlayerChoose(player2);
 
-    if (player1.Choice == player2.Choice)
-    {
-        message = "It's a draw!";
-        match.Draws++;
-        continue;
-    }
+    var winner = game.PlayRound();
 
-    if (player1.Beats(player2.Choice))
-    {
-        message = $"{player1.Name} chose {player1.Choice} and {player2.Name} chose {player2.Choice}, {player1.Name} wins!";
-        player1.WonMatches++;
-    }
+    if (winner == null)
+        message = "It's a draw!";
     else
     {
-        message = $"{player2.Name} chose {player2.Choice} and {player1.Name} chose {player1.Choice}, {player2.Name} wins!";
-        player2.WonMatches++;
+        var loser = winner == match.Player1 ? match.Player2 : match.Player1;
+        message = $"{winner.Name} chose {winner.Choice} and {loser.Name} chose {loser.Choice}. {winner.Name} won!";
     }
-
 }
 
 void MakePlayerChoose(Player player)
@@ -64,9 +53,10 @@ void MakePlayerChoose(Player player)
     player.Choice = (PlayerChoice)(choice - 1);
 }
 
-void ShowMatchStatus(Match match)
+void ShowMatchStatus(Match match, string message)
 {
-    Console.WriteLine($@"{"Name",-20}{"Wins",-20}
+    Console.WriteLine($@"{message}
+{"Name",-20}{"Wins",-20}
 {match.Player1.Name,-20}{match.Player1.WonMatches}
 {match.Player2.Name,-20}{match.Player2.WonMatches}
 
@@ -95,6 +85,32 @@ public class RockPaperScissorsGame
     // {
     //     string matchLog = $"Macth {Match.Id} {Match.Player1.Name} {Match.Player1.WonMatches} {Match.Player2.Name} {Match.Player2.WonMatches} Draws {Match.Draws}";
     // }
+
+    public Player? PlayRound()
+    {
+        var winner = WhoBeats(Match.Player1, Match.Player2);
+        SetWinner(winner);
+        return winner;
+    }
+
+    private void SetWinner(Player? player)
+    {
+        if (player == null)
+            Match.Draws++;
+        else
+            player.WonMatches++;
+    }
+
+    private Player? WhoBeats(Player player, Player opponent)
+    {
+        if (player.Choice == opponent.Choice) return null;
+
+        if ((player.Choice, opponent.Choice) == (PlayerChoice.Rock, PlayerChoice.Scissors)) return player;
+        if ((player.Choice, opponent.Choice) == (PlayerChoice.Scissors, PlayerChoice.Paper)) return player;
+        if ((player.Choice, opponent.Choice) == (PlayerChoice.Paper, PlayerChoice.Rock)) return player;
+
+        return opponent;
+    }
 }
 
 public class Match
@@ -116,14 +132,6 @@ public class Player
     public int WonMatches { get; set; }
 
     public Player(string name) => Name = name;
-
-    public bool Beats(PlayerChoice opponentChoice)
-    {
-        if ((Choice, opponentChoice) == (PlayerChoice.Rock, PlayerChoice.Scissors)) return true;
-        if ((Choice, opponentChoice) == (PlayerChoice.Scissors, PlayerChoice.Paper)) return true;
-        if ((Choice, opponentChoice) == (PlayerChoice.Paper, PlayerChoice.Rock)) return true;
-        return false;
-    }
 }
 
 public enum PlayerChoice
