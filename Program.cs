@@ -1,9 +1,4 @@
-﻿/* My attempt at making a Rock, Paper and Scissors game through OOP with the contents that I learned with Csharp Player's Guide up until page 194.
- * It's inital challenge was just to plan how the game would work through classes, not actually make it.
- * But by making it I learned hella lot than I would just planning, whose was wrong at first thought.
-*/
-
-var player1 = CreatePlayer(1);
+﻿var player1 = CreatePlayer(1);
 var player2 = CreatePlayer(2);
 
 Match match = new(player1, player2);
@@ -76,15 +71,6 @@ public class RockPaperScissorsGame
     public Match Match { get; }
 
     public RockPaperScissorsGame(Match match) => Match = match;
-
-    // public RockPaperScissorsGame(int matchId) => Match = GetMatch(matchId);
-
-    // private static GetMatch(int matchId) {}
-
-    // public void StoreMatch()
-    // {
-    //     string matchLog = $"Macth {Match.Id} {Match.Player1.Name} {Match.Player1.WonMatches} {Match.Player2.Name} {Match.Player2.WonMatches} Draws {Match.Draws}";
-    // }
 
     public Player? PlayRound()
     {
