@@ -101,15 +101,15 @@ public class RockPaperScissorsGame
             player.WonMatches++;
     }
 
-    private Player? WhoBeats(Player player, Player opponent)
+    private Player? WhoBeats(Player player1, Player player2)
     {
-        if (player.Choice == opponent.Choice) return null;
+        if (player1.Choice == player2.Choice) return null;
 
-        if ((player.Choice, opponent.Choice) == (PlayerChoice.Rock, PlayerChoice.Scissors)) return player;
-        if ((player.Choice, opponent.Choice) == (PlayerChoice.Scissors, PlayerChoice.Paper)) return player;
-        if ((player.Choice, opponent.Choice) == (PlayerChoice.Paper, PlayerChoice.Rock)) return player;
+        if ((player1.Choice, player2.Choice) == (PlayerChoice.Rock, PlayerChoice.Scissors)) return player1;
+        if ((player1.Choice, player2.Choice) == (PlayerChoice.Scissors, PlayerChoice.Paper)) return player1;
+        if ((player1.Choice, player2.Choice) == (PlayerChoice.Paper, PlayerChoice.Rock)) return player1;
 
-        return opponent;
+        return player2;
     }
 }
 
