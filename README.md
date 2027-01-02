@@ -21,3 +21,45 @@ Currently, `Match` isn't that necessary since the game doesn't save its state on
 ### Do I plan to change it?
 
 Nah. It's a good project to look back to, as I did my best with my current resources.
+
+Here's the diagram also
+
+```mermaid
+classDiagram
+
+  class RockPaperScissorsGame {
+    -Match _match
+    +RockPaperScissorsGame(Match match)
+    +PlayRound() Player?
+    -SetWinner(Player? player) void
+    -WhoBeats(Player player, Player opponent) Player?
+  }
+
+  class Match {
+    +int Id
+    +Player Player1
+    +Player Player2
+    +int Draws
+    +Match(Player player1, Player player2) void
+    +Match(int Id, Player player1, Player player2, int draws) void
+  }
+
+  class Player {
+    +string Name
+    +PlayersChoice Choice
+    +int WonMatches
+    +Player(string name) void
+  }
+
+  class PlayersChoice {
+    <<enum>>
+    Rock
+    Paper
+    Scissors
+  }
+
+
+  RockPaperScissorsGame *-- Match
+  Match *-- Player
+  Player *-- PlayersChoice
+```
